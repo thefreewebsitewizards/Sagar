@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АО «Классик» - Высококачественный чай</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'forest-green': '#1f3d2f',
+                        'warm-gold': '#cbb67c',
+                        'cream': '#f7f5f0'
+                    },
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Enhanced Tea Pattern with Animation */
+        .tea-pattern {
+            background-image: 
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20 20c10-10 30-10 40 0s10 30 0 40-30 10-40 0-10-30 0-40z" fill="%23ffffff" opacity="0.08"/></svg>'),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8" fill="%23cbb67c" opacity="0.03"/></svg>');
+            background-size: 80px 80px, 120px 120px;
+            animation: patternFloat 20s ease-in-out infinite;
+        }
+        
+        @keyframes patternFloat {
+            0%, 100% { background-position: 0% 0%, 0% 0%; }
+            50% { background-position: 100% 100%, -100% -100%; }
+        }
+        
+        /* Parallax Effect */
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        /* Gradient Overlays */
+        .gradient-overlay {
+            background: linear-gradient(135deg, rgba(31, 61, 47, 0.9) 0%, rgba(31, 61, 47, 0.7) 50%, rgba(203, 182, 124, 0.1) 100%);
+        }
+        
+        .gradient-overlay-light {
+            background: linear-gradient(135deg, rgba(247, 245, 240, 0.95) 0%, rgba(203, 182, 124, 0.1) 100%);
+        }
+        
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(2deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        /* Glow Effect */
+        .glow {
+            box-shadow: 0 0 20px rgba(203, 182, 124, 0.3), 0 0 40px rgba(203, 182, 124, 0.1);
+        }
+        
+        /* Shimmer Effect */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        
+        .shimmer {
+            background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite;
+        }
+        
+        /* Enhanced Card Hover */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(31, 61, 47, 0.2), 0 15px 35px rgba(203, 182, 124, 0.1);
+        }
+        
+        /* Pulse Animation */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        
+        .pulse {
+            animation: pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-cream text-gray-800 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-forest-green z-50 shadow-2xl border-b border-warm-gold/20">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <img src="SAGAR_LOGO-removebg-preview.png" alt="Klassik Logo" class="w-10 h-10">
+                    <div class="text-warm-gold font-serif text-2xl font-bold tracking-wide">
+                        АО «Классик»
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-1">
+                    <a href="#home" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                        <span class="relative z-10">Главная</span>
+                        <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#about" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                         <span class="relative z-10">О компании</span>
+                         <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                     </a>
+                     <a href="#products" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                        <span class="relative z-10">Продукция</span>
+                        <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#quality" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                        <span class="relative z-10">Качество</span>
+                        <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#distribution" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                        <span class="relative z-10">Дистрибуция</span>
+                        <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </a>
+                    <a href="#contact" class="nav-link px-4 py-2 text-cream hover:text-warm-gold hover:bg-warm-gold/10 rounded-lg transition-all duration-300 relative group">
+                        <span class="relative z-10">Контакты</span>
+                        <div class="absolute inset-0 bg-warm-gold/20 rounded-lg scale-0 group-hover:scale-100 transition-transform duration-300"></div>
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button class="lg:hidden text-cream hover:text-warm-gold transition-colors duration-300 p-2 rounded-lg hover:bg-warm-gold/10" id="mobile-menu-btn">
+                    <svg class="w-6 h-6 transition-transform duration-300" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg class="w-6 h-6 transition-transform duration-300 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden fixed top-0 left-0 w-full h-full bg-forest-green z-40 transform -translate-x-full transition-transform duration-500 ease-in-out">
+            
+            <!-- Close Button -->
+            <div class="absolute top-6 right-6 z-50">
+                <button id="mobile-close-btn" class="text-cream hover:text-warm-gold transition-colors duration-300 p-2">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="relative z-10 flex flex-col h-full">
+                <!-- Header Section -->
+                <div class="flex-shrink-0 text-center pt-16 pb-8 px-8">
+                    <div class="inline-block p-4 rounded-full bg-warm-gold/10 backdrop-blur-sm border border-warm-gold/20 mb-6 glow">
+                        <img src="SAGAR_LOGO-removebg-preview.png" alt="Klassik Logo" class="w-20 h-20 mx-auto">
+                    </div>
+                    <div class="text-warm-gold font-serif text-3xl font-bold mb-2">АО «Классик»</div>
+                    <div class="text-cream/80 text-sm font-light tracking-wide">Высококачественный чай</div>
+                    <div class="w-24 h-px bg-gradient-to-r from-transparent via-warm-gold to-transparent mx-auto mt-4"></div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="flex-1 flex flex-col justify-center px-8 space-y-3">
+                    <a href="#home" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">Главная</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                    <a href="#about" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">О компании</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                    <a href="#products" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">Продукция</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                    <a href="#quality" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">Качество</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                    <a href="#distribution" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">Дистрибуция</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                    <a href="#contact" class="mobile-nav-link group relative block w-full text-center py-5 px-8 text-cream hover:text-warm-gold text-lg font-medium transition-all duration-400 rounded-xl border border-transparent hover:border-warm-gold/30 hover:bg-warm-gold/5 transform hover:scale-105 hover:shadow-lg">
+                        <span class="relative z-10">Контакты</span>
+                        <div class="absolute inset-0 bg-gradient-to-r from-warm-gold/0 via-warm-gold/5 to-warm-gold/0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-400"></div>
+                    </a>
+                </div>
+                
+                <!-- Footer Section -->
+                <div class="flex-shrink-0 text-center pb-8 px-8">
+                    <div class="w-24 h-px bg-gradient-to-r from-transparent via-warm-gold/50 to-transparent mx-auto mb-4"></div>
+                    <p class="text-cream/60 text-xs tracking-wide">© 2024 АО «Классик»</p>
+                </div>
+            </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen bg-forest-green tea-pattern parallax-bg flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 gradient-overlay"></div>
+        
+        <!-- Floating Decorative Elements -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute top-20 left-10 text-6xl text-warm-gold/20 floating" style="animation-delay: 0s;">🍃</div>
+            <div class="absolute top-40 right-20 text-4xl text-warm-gold/15 floating" style="animation-delay: 2s;">☕</div>
+            <div class="absolute bottom-32 left-20 text-5xl text-warm-gold/10 floating" style="animation-delay: 4s;">🌿</div>
+            <div class="absolute top-60 left-1/3 text-3xl text-warm-gold/20 floating" style="animation-delay: 1s;">🫖</div>
+            <div class="absolute bottom-20 right-10 text-4xl text-warm-gold/15 floating" style="animation-delay: 3s;">🍃</div>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <!-- Logo -->
+            <div class="mb-8">
+                <img src="SAGAR_LOGO-removebg-preview.png" alt="Klassik Logo" class="w-32 h-32 md:w-40 md:h-40 mx-auto mb-4 drop-shadow-2xl glow floating">
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl font-serif font-bold text-cream mb-6 leading-tight shimmer">
+                АО «КЛАССИК»
+            </h1>
+            <h2 class="text-xl md:text-3xl text-warm-gold mb-8 font-serif pulse">
+                Высококачественный чай с лучших плантаций мира
+            </h2>
+            <p class="text-lg md:text-xl text-cream/90 mb-10 max-w-2xl mx-auto">
+                Производство и продажа чая самого высокого качества
+            </p>
+            <a href="#about" class="btn-primary inline-block bg-warm-gold text-forest-green px-8 py-4 rounded-lg font-semibold hover:bg-warm-gold/90 transition-all duration-300 transform hover:scale-105 glow">
+                Узнать больше
+            </a>
+        </div>
+    </section>
+
+    <!-- Director's Welcome Letter Section -->
+     <section id="about" class="py-20 bg-forest-green tea-pattern parallax-bg relative overflow-hidden">
+         <div class="absolute inset-0 gradient-overlay"></div>
+         <!-- Enhanced Decorative elements -->
+         <div class="absolute inset-0 opacity-30">
+             <div class="absolute top-10 right-10 text-6xl text-warm-gold transform rotate-12 floating pulse" style="animation-delay: 0.5s;">☕</div>
+             <div class="absolute bottom-20 left-20 text-4xl text-warm-gold transform -rotate-12 floating" style="animation-delay: 1.5s;">🍃</div>
+             <div class="absolute top-1/2 left-10 text-5xl text-warm-gold transform rotate-45 floating pulse" style="animation-delay: 2.5s;">🌿</div>
+             <div class="absolute top-32 left-1/3 text-3xl text-warm-gold/60 floating" style="animation-delay: 3s;">🫖</div>
+             <div class="absolute bottom-40 right-1/4 text-4xl text-warm-gold/50 floating pulse" style="animation-delay: 1s;">🍃</div>
+         </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="bg-cream/95 backdrop-blur-sm rounded-lg shadow-2xl overflow-hidden border border-warm-gold/20 card-hover glow">
+                     <div class="grid md:grid-cols-3 gap-0">
+                         <!-- Letter Content -->
+                         <div class="md:col-span-2 p-8 md:p-12 bg-cream/90">
+                            <div class="space-y-6">
+                                <h2 class="text-2xl font-serif font-bold text-forest-green mb-6">Дорогие друзья,</h2>
+                                 
+                                 <div class="text-forest-green/90 leading-relaxed space-y-4 font-serif">
+                                    <p>Благодарю Вас за выбор чая МК. С тех пор, как два десятилетия назад мы начали обретать бесценный опыт в деле выращивания качественного чайного листа, мы достигли в этом большого успеха, а наши цены могут удивить и порадовать самого взыскательного покупателя.</p>
+                                    
+                                    <p>Чай — это уникальный дар природы, напиток, раскрывающий свои уникальные свойства, яркий аромат и вкус, когда сочетается с душой. Предлагая только свежий и натуральный чай с мировых плантаций, мы стремимся сохранить эту приверженность к совершенству.</p>
+                                    
+                                    <p class="font-bold text-forest-green">Наслаждайтесь чашечкой чая МК!</p>
+                                </div>
+                                
+                                <div class="mt-8 pt-6 border-t border-warm-gold/30">
+                                     <div class="text-forest-green font-serif">
+                                        <p class="font-semibold">Доверие Ваш,</p>
+                                        <p>Г-н К.М.Шах</p>
+                                        <p>Глава компании</p>
+                                        <p class="text-sm">МК Jokai Agri Plantations Pvt. Ltd</p>
+                                    </div>
+                                    
+                                    <!-- Signature -->
+                                     <div class="mt-4">
+                                         <div class="text-3xl font-script text-warm-gold transform -rotate-2">
+                                             Kalpesh M Shah
+                                         </div>
+                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Director's Photo -->
+                         <div class="bg-warm-gold/20 p-8 flex items-center justify-center">
+                             <div class="text-center">
+                                 <div class="w-48 h-64 bg-gradient-to-br from-warm-gold/30 to-warm-gold/50 rounded-lg shadow-lg mb-4 flex items-center justify-center overflow-hidden border border-warm-gold/30">
+                                     <!-- Placeholder for director's photo -->
+                                     <div class="w-full h-full bg-gradient-to-br from-warm-gold/40 to-warm-gold/60 flex items-center justify-center">
+                                         <div class="text-center text-forest-green">
+                                             <div class="text-6xl mb-2">👨‍💼</div>
+                                             <p class="text-sm font-semibold">Г-н К.М.Шах</p>
+                                             <p class="text-xs">Глава компании</p>
+                                         </div>
+                                     </div>
+                                 </div>
+                                 <div class="text-forest-green font-serif text-sm">
+                                     <p class="font-semibold">Kalpesh M. Shah</p>
+                                     <p>Директор</p>
+                                 </div>
+                             </div>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!-- Mission & Vision Section -->
+     <section class="py-20 bg-forest-green tea-pattern parallax-bg relative overflow-hidden">
+         <div class="absolute inset-0 gradient-overlay"></div>
+         <!-- Enhanced Decorative elements -->
+         <div class="absolute inset-0 opacity-25">
+             <div class="absolute top-10 left-10 text-6xl text-warm-gold transform rotate-12 floating pulse" style="animation-delay: 1s;">🌿</div>
+             <div class="absolute bottom-20 right-20 text-4xl text-warm-gold transform -rotate-12 floating" style="animation-delay: 2s;">☕</div>
+             <div class="absolute top-1/2 right-10 text-5xl text-warm-gold transform rotate-45 floating pulse" style="animation-delay: 0.5s;">🍃</div>
+             <div class="absolute top-40 right-1/3 text-3xl text-warm-gold/70 floating" style="animation-delay: 3s;">🫖</div>
+             <div class="absolute bottom-32 left-1/4 text-4xl text-warm-gold/60 floating pulse" style="animation-delay: 1.5s;">🌿</div>
+         </div>
+         
+         <div class="container mx-auto px-4 relative z-10">
+             <!-- Header -->
+             <div class="text-center mb-12">
+                 <h2 class="text-4xl font-serif font-bold text-cream mb-4">Наша миссия и видение</h2>
+                 <div class="w-24 h-1 bg-warm-gold mx-auto"></div>
+             </div>
+             
+             <div class="grid lg:grid-cols-2 gap-12 items-center">
+                 <!-- Content Side -->
+                 <div class="bg-cream/95 backdrop-blur-sm rounded-lg p-8 md:p-12 shadow-2xl border border-warm-gold/20 card-hover glow">
+                     <!-- Klassik Logo -->
+                     <div class="flex items-center mb-8">
+                         <div class="w-12 h-12 bg-warm-gold rounded-full flex items-center justify-center mr-4">
+                             <span class="text-forest-green text-xl font-bold">К</span>
+                         </div>
+                         <h3 class="text-2xl font-serif font-bold text-forest-green">Миссия KLASSIK</h3>
+                     </div>
+                     
+                     <div class="space-y-6">
+                         <!-- Mission -->
+                         <div class="flex items-start space-x-4">
+                             <div class="w-4 h-4 bg-warm-gold rounded-full mt-2 flex-shrink-0"></div>
+                             <div>
+                                 <p class="text-forest-green/90 leading-relaxed">
+                                     <strong class="text-forest-green">Наша миссия:</strong> производство и продажа чая самого высокого качества. 
+                                     АО «Классик» — производитель чая с лучших мировых плантаций. 
+                                     Качество и верность традициям — основные принципы компании.
+                                 </p>
+                             </div>
+                         </div>
+                         
+                         <!-- Vision -->
+                         <div class="flex items-start space-x-4">
+                             <div class="w-4 h-4 bg-warm-gold rounded-full mt-2 flex-shrink-0"></div>
+                             <div>
+                                 <h4 class="text-xl font-serif font-bold text-forest-green mb-2">Наше видение</h4>
+                                 <p class="text-forest-green/90 leading-relaxed">
+                                     Наше видение состоит в том, чтобы производить высококачественную 
+                                     чайную продукцию, которая бы полностью удовлетворяла всех наших 
+                                     клиентов. При этом мы постоянно развиваем наш бизнес, открывая для 
+                                     себя новые рынки и новые возможности сотрудничества.
+                                 </p>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+                 
+                 <!-- Images Side -->
+                 <div class="grid grid-cols-2 gap-4">
+                     <!-- Top Left Image -->
+                     <div class="bg-gradient-to-br from-warm-gold/40 to-warm-gold/60 rounded-lg overflow-hidden shadow-lg h-48 border border-warm-gold/30">
+                         <div class="w-full h-full flex items-center justify-center text-forest-green">
+                             <div class="text-center">
+                                 <div class="text-4xl mb-2">🤲</div>
+                                 <p class="text-sm font-semibold">Бережный сбор</p>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <!-- Top Right Image -->
+                     <div class="bg-gradient-to-br from-warm-gold/50 to-warm-gold/70 rounded-lg overflow-hidden shadow-lg h-48 border border-warm-gold/30">
+                         <div class="w-full h-full flex items-center justify-center text-forest-green">
+                             <div class="text-center">
+                                 <div class="text-4xl mb-2">🌿</div>
+                                 <p class="text-sm font-semibold">Свежие листья</p>
+                             </div>
+                         </div>
+                     </div>
+                     
+                     <!-- Bottom Image (spans both columns) -->
+                     <div class="col-span-2 bg-gradient-to-r from-warm-gold/60 to-warm-gold/80 rounded-lg overflow-hidden shadow-lg h-32 border border-warm-gold/30">
+                         <div class="w-full h-full flex items-center justify-center text-forest-green">
+                             <div class="text-center">
+                                 <div class="text-3xl mb-1">☕</div>
+                                 <p class="text-sm font-semibold">Качественный продукт</p>
+                             </div>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- About Us Button Section -->
+     <section class="py-16 bg-cream tea-pattern parallax-bg relative overflow-hidden">
+         <div class="absolute inset-0 gradient-overlay-light"></div>
+         <!-- Floating decorative elements -->
+         <div class="absolute inset-0 opacity-20">
+             <div class="absolute top-10 right-10 text-4xl text-forest-green floating" style="animation-delay: 1s;">🍃</div>
+             <div class="absolute bottom-10 left-10 text-3xl text-forest-green floating pulse" style="animation-delay: 2s;">☕</div>
+         </div>
+         <div class="container mx-auto px-4 relative z-10">
+             <div class="text-center">
+                 <div class="bg-forest-green/95 backdrop-blur-sm rounded-lg p-8 md:p-12 shadow-2xl border border-warm-gold/20 max-w-2xl mx-auto card-hover glow">
+                     <h3 class="text-2xl font-serif font-bold text-cream mb-4">Узнайте больше о нашей компании</h3>
+                     <p class="text-cream/90 mb-6 leading-relaxed">
+                         Откройте для себя богатую историю АО «Классик», наши достижения, 
+                         сертификаты качества и географию поставок по всему миру.
+                     </p>
+                     <a href="about.html" class="inline-flex items-center bg-warm-gold hover:bg-warm-gold/90 text-forest-green font-semibold px-8 py-4 rounded-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg group shimmer">
+                         <span class="mr-2">О компании</span>
+                         <svg class="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                         </svg>
+                     </a>
+                 </div>
+             </div>
+         </div>
+     </section>
+
+     <!-- Production Process Section -->
+    <section id="production" class="py-20 bg-white tea-pattern parallax-bg relative overflow-hidden">
+        <div class="absolute inset-0 gradient-overlay-light opacity-30"></div>
+        <!-- Floating decorative elements -->
+        <div class="absolute inset-0 opacity-15">
+            <div class="absolute top-20 right-20 text-5xl text-forest-green floating" style="animation-delay: 0.5s;">🍃</div>
+            <div class="absolute bottom-20 left-20 text-4xl text-forest-green floating pulse" style="animation-delay: 1.5s;">☕</div>
+            <div class="absolute top-1/2 right-1/4 text-3xl text-forest-green floating" style="animation-delay: 2.5s;">🌿</div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+             <h2 class="text-4xl font-serif font-bold text-forest-green text-center mb-16">Процесс производства</h2>
+            <div class="grid md:grid-cols-3 lg:grid-cols-6 gap-8">
+                <div class="text-center card-hover">
+                     <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse">
+                         <span class="text-2xl">🍃</span>
+                     </div>
+                    <h3 class="font-semibold text-forest-green mb-2">Завяливание</h3>
+                    <p class="text-sm text-gray-600">Удаление влаги, придание эластичности</p>
+                </div>
+                <div class="text-center card-hover">
+                     <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse" style="animation-delay: 0.2s;">
+                         <span class="text-2xl">🔄</span>
+                     </div>
+                     <h3 class="font-semibold text-forest-green mb-2">Скручивание</h3>
+                     <p class="text-sm text-gray-600">Формирование листа</p>
+                 </div>
+                 <div class="text-center card-hover">
+                     <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse" style="animation-delay: 0.4s;">
+                         <span class="text-2xl">⚗️</span>
+                     </div>
+                     <h3 class="font-semibold text-forest-green mb-2">Ферментация</h3>
+                     <p class="text-sm text-gray-600">Придаёт красно-коричневый цвет</p>
+                 </div>
+                 <div class="text-center card-hover">
+                     <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse" style="animation-delay: 0.6s;">
+                         <span class="text-2xl">🔥</span>
+                     </div>
+                     <h3 class="font-semibold text-forest-green mb-2">Сушка</h3>
+                     <p class="text-sm text-gray-600">Современные сушильные машины</p>
+                 </div>
+                <div class="text-center card-hover">
+                    <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse" style="animation-delay: 0.8s;">
+                        <span class="text-2xl">📊</span>
+                    </div>
+                    <h3 class="font-semibold text-forest-green mb-2">Сортировка</h3>
+                    <p class="text-sm text-gray-600">LED-технологии по цвету</p>
+                </div>
+                <div class="text-center card-hover">
+                    <div class="w-16 h-16 bg-warm-gold rounded-full flex items-center justify-center mx-auto mb-4 glow pulse" style="animation-delay: 1s;">
+                        <span class="text-2xl">📦</span>
+                    </div>
+                    <h3 class="font-semibold text-forest-green mb-2">Упаковка</h3>
+                    <p class="text-sm text-gray-600">Гидрозащитные мешки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20 bg-cream tea-pattern parallax-bg relative overflow-hidden">
+        <div class="absolute inset-0 gradient-overlay-light opacity-20"></div>
+        <!-- Floating decorative elements -->
+        <div class="absolute inset-0 opacity-15">
+            <div class="absolute top-20 left-20 text-5xl text-forest-green floating" style="animation-delay: 1s;">🍃</div>
+            <div class="absolute bottom-20 right-20 text-4xl text-forest-green floating pulse" style="animation-delay: 2s;">☕</div>
+            <div class="absolute top-1/2 left-1/4 text-3xl text-forest-green floating" style="animation-delay: 3s;">🌿</div>
+            <div class="absolute bottom-40 left-1/3 text-4xl text-forest-green floating pulse" style="animation-delay: 0.5s;">🫖</div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-4xl font-serif font-bold text-forest-green text-center mb-16">Наша продукция</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- MK Supreme -->
+                 <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/MK Supreme-1.jpg" alt="MK Supreme Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">MK Supreme</h3>
+                        <p class="text-gray-600 mb-4">Чёрный гранулированный и пакетированный чай, разные фасовки (50-500 г), сильный аромат и насыщенный цвет настоя.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Гранулированный</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Пакетированный</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MK Classic -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/MK Klassik-1.jpg" alt="MK Classic Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">MK Classic</h3>
+                        <p class="text-gray-600 mb-4">Классический крепкий чай, индийский чёрный, гранулированный и пакетированный.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Крепкий</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Классический</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MK Sulaymani -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/MK Sulaymani-1.jpg" alt="MK Sulaymani Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">MK Sulaymani</h3>
+                        <p class="text-gray-600 mb-4">Насыщенный терпкий вкус, сочетается с молоком, медом, лимоном.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Терпкий</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Универсальный</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MK Raja -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/MK Raja-1.jpg" alt="MK Raja Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">MK Raja</h3>
+                        <p class="text-gray-600 mb-4">Домашний нежный аромат, мягкий вкус.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Нежный</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Мягкий</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MK Collection -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/MK Collection-1.jpg" alt="MK Collection Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">MK Collection</h3>
+                        <p class="text-gray-600 mb-4">Палитра чёрного и зелёного чая с бергамотом, жасмином и классикой.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Бергамот</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Жасмин</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delavari -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover glow">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ilovepdf_pages-to-jpg/Delavari Collection-1.jpg" alt="Delavari Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-serif font-bold text-forest-green mb-3">Delavari</h3>
+                        <p class="text-gray-600 mb-4">Эксклюзивные композиции из лучших плантаций Индии, Цейлона, Кении и Китая.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Эксклюзив</span>
+                            <span class="bg-warm-gold/20 text-forest-green px-3 py-1 rounded-full text-sm">Премиум</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Brands Row -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover glow">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Teessam</h4>
+                    <p class="text-sm text-gray-600">Чай «из сердца природы», коллекция черного и зеленого</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover glow">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Teaona</h4>
+                    <p class="text-sm text-gray-600">Классические традиции и усовершенствованные технологии</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover glow">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Chainka</h4>
+                    <p class="text-sm text-gray-600">100% натуральный чай с выраженным ароматом</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md card-hover glow">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Pakiza</h4>
+                    <p class="text-sm text-gray-600">Качественный индийский чай из плантаций Ассама</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-6">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Majestea</h4>
+                    <p class="text-sm text-gray-600">Английские чайные традиции с ароматом бергамота</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Maharat</h4>
+                    <p class="text-sm text-gray-600">Чай согласно ГОСТ с классическим ароматом цейлонского черного чая</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="font-serif font-bold text-forest-green mb-2">Amargo Coffee</h4>
+                    <p class="text-sm text-gray-600">Растворимый кофе из колумбийской арабики</p>
+                </div>
+            </div>
+            
+            <!-- Products Gallery Button -->
+            <div class="text-center mt-16">
+                <a href="products.html" class="inline-flex items-center px-8 py-4 bg-forest-green text-cream font-semibold rounded-lg hover:bg-forest-green/90 transition-all duration-300 transform hover:scale-105 shadow-lg group">
+                    <svg class="w-5 h-5 mr-3 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0l-4-4m4 4l-4 4"></path>
+                    </svg>
+                    Галерея продукции
+                    <span class="ml-2 text-warm-gold">→</span>
+                </a>
+                <p class="text-gray-600 mt-3 text-sm">Посмотрите полную коллекцию наших чайных брендов</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quality Control -->
+    <section id="quality" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif font-bold text-forest-green text-center mb-16">Контроль качества</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold text-forest-green mb-6">Двойной контроль</h3>
+                    <ul class="space-y-4 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-warm-gold mr-3 mt-1">✓</span>
+                            Контроль перед отправкой из Индии
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-warm-gold mr-3 mt-1">✓</span>
+                            Контроль после прибытия в Санкт-Петербург
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-warm-gold mr-3 mt-1">✓</span>
+                            Контроль под руководством экспертов из Индии
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-warm-gold mr-3 mt-1">✓</span>
+                            Соответствие международным стандартам SGS HACCP, ISO 22000
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold text-forest-green mb-6">Сертификации</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-cream p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-2">🏆</div>
+                            <p class="font-semibold text-forest-green">Ethical Tea Partnership</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-2">📋</div>
+                            <p class="font-semibold text-forest-green">HACCP</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-2">🥇</div>
+                            <p class="font-semibold text-forest-green">ISO 22000</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-lg text-center">
+                            <div class="text-2xl mb-2">☕</div>
+                            <p class="font-semibold text-forest-green">Tea Master Cup 2016</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Distribution -->
+    <section id="distribution" class="py-20 bg-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif font-bold text-forest-green text-center mb-16">Дистрибуция и география</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-warm-gold mb-4">60+</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Дистрибьюторов</h3>
+                    <p class="text-gray-600">По всей России</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-warm-gold mb-4">82</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Региона</h3>
+                    <p class="text-gray-600">Охват территории РФ</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-warm-gold mb-4">15+</div>
+                    <h3 class="text-xl font-semibold text-forest-green mb-2">Стран</h3>
+                    <p class="text-gray-600">Прямые поставки</p>
+                </div>
+            </div>
+            
+            <div class="mt-12">
+                <h3 class="text-2xl font-serif font-semibold text-forest-green text-center mb-8">Наши партнёры</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Почта России</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Азбука Вкуса</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Глобус</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Командор</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Светофор</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Ahmad Tea</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Twinings</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <p class="font-semibold text-forest-green">Starbucks</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marketing -->
+    <section id="marketing" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-serif font-bold text-forest-green text-center mb-16">Маркетинг и промоакции</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold text-forest-green mb-6">Рекламные кампании</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-warm-gold mr-3">📺</span>
+                            Телерадио реклама
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-warm-gold mr-3">📰</span>
+                            Пресса и печатные издания
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-warm-gold mr-3">🏢</span>
+                            Наружная реклама
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-warm-gold mr-3">🎪</span>
+                            Участие в фестивалях и выставках
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-serif font-semibold text-forest-green mb-6">Промоакции</h3>
+                    <div class="space-y-4">
+                        <div class="bg-cream p-4 rounded-lg">
+                            <h4 class="font-semibold text-forest-green mb-2">Акция «10+1»</h4>
+                            <p class="text-gray-600">При покупке 10 одинаковых коробок – 11-я в подарок</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-lg">
+                            <h4 class="font-semibold text-forest-green mb-2">Скидки</h4>
+                            <p class="text-gray-600">Для субдилеров и оптовиков</p>
+                        </div>
+                        <div class="bg-cream p-4 rounded-lg">
+                            <h4 class="font-semibold text-forest-green mb-2">Подарки</h4>
+                            <p class="text-gray-600">Брелоки и сувениры внутри упаковок</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Development -->
+    <section class="py-20 bg-forest-green text-cream">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl font-serif font-bold mb-8">Будущее и развитие</h2>
+            <div class="max-w-4xl mx-auto">
+                <p class="text-lg mb-6">
+                    Компания инвестирует в научно-исследовательскую деятельность и модернизацию производства.
+                </p>
+                <p class="text-lg mb-6">
+                    Планы расширения в перспективные регионы России и усиление позиций на рынке.
+                </p>
+                <p class="text-lg">
+                    Устойчивая динамика экономического роста и высокие международные рейтинги позволяют реализовывать долгосрочные проекты.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-cream py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-serif font-bold text-warm-gold mb-4">АО «Классик»</h3>
+                    <p class="text-gray-300 mb-4">Высококачественный чай с лучших плантаций мира</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Контакты</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <p>📍 198097, Санкт-Петербург</p>
+                        <p>пр-кт Стачек, д.45, к.2, лит.А, офис 411</p>
+                        <p>📞 +7 911-795-2873</p>
+                        <p>✉️ sagar.m@klassikmk.ru</p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Социальные сети</h4>
+                    <div class="space-y-2">
+                        <a href="#" class="text-warm-gold hover:text-cream transition-colors">VKontakte</a><br>
+                        <a href="http://mkplantations.com" class="text-warm-gold hover:text-cream transition-colors">mkplantations.com</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 АО «Классик». Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const nav = document.querySelector('nav');
+        let isMenuOpen = false;
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            if (isMenuOpen) {
+                // Close menu
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                isMenuOpen = false;
+            } else {
+                // Open menu
+                mobileMenu.classList.remove('-translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+                isMenuOpen = true;
+            }
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                isMenuOpen = false;
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                isMenuOpen = false;
+            }
+        });
+        
+        // Close mobile menu when clicking the close button
+        const mobileCloseBtn = document.getElementById('mobile-close-btn');
+        if (mobileCloseBtn) {
+            mobileCloseBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+                mobileMenu.classList.remove('translate-x-0');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                isMenuOpen = false;
+            });
+        }
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-forest-green');
+                nav.classList.remove('bg-forest-green/95');
+            } else {
+                nav.classList.remove('bg-forest-green');
+                nav.classList.add('bg-forest-green/95');
+            }
+        });
+        
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe sections for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.add('section-reveal');
+                observer.observe(section);
+            });
+            
+            // Add product card classes
+            const productCards = document.querySelectorAll('.bg-white.rounded-lg.shadow-lg');
+            productCards.forEach(card => {
+                card.classList.add('product-card');
+            });
+            
+            // Add process step classes
+            const processSteps = document.querySelectorAll('#production .text-center');
+            processSteps.forEach(step => {
+                step.classList.add('process-step');
+            });
+            
+            // Add quality badge classes
+            const qualityBadges = document.querySelectorAll('#quality .bg-cream');
+            qualityBadges.forEach(badge => {
+                badge.classList.add('quality-badge');
+            });
+        });
+    </script>
+</body>
+</html>
